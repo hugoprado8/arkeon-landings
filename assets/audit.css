@@ -1,0 +1,86 @@
+/* Solo lo específico de la página de auditoría. Tokens y componentes: site.css */
+.audit-alt,
+.audit-legal {
+  background: var(--surface-2);
+}
+.audit-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.audit-price-value {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.audit-price-label {
+  margin-bottom: 0;
+}
+.audit-discount {
+  color: var(--muted-light);
+  line-height: 1.6;
+  margin-bottom: 2.25rem;
+}
+@media (min-width: 900px) {
+  .audit-cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+#who .service-points {
+  grid-template-columns: 1fr;
+}
+#who .service-title {
+  font-size: 1.2rem;
+}
+#who .service-card {
+  padding: 2.5rem;
+}
+.service-points.is-no li::before {
+  content: "✕";
+  color: var(--muted);
+}
+.audit-trust {
+  margin-top: 0;
+}
+.audit-trust .service-card {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.audit-trust strong {
+  color: var(--text);
+}
+.final-cta .audit-price {
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+.final-cta p.audit-doubts {
+  font-size: 0.85rem;
+  margin: 1.75rem auto 0;
+}
+.audit-doubts a,
+.audit-legal a {
+  color: var(--muted-light);
+}
+.audit-legal {
+  border-top: 1px solid var(--divider);
+  padding: 2rem 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.9;
+}
+.audit-price-original {
+  color: var(--muted);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  font-weight: 600;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
