@@ -38,8 +38,6 @@ function content(lang) {
   const es = {
     title: "Auditoría de IA para empresas | Arkeon",
     description: `Descubre dónde la IA puede ahorrar tiempo en tu empresa. Sesión de análisis y plan de acción por escrito por ${price} + IVA.`,
-    nav: ["Servicios", "Proyectos", "Nosotros", "Auditoría"],
-    call: "Agendar llamada",
     h1: ["Descubre dónde la IA puede", "ahorrar tiempo en tu empresa."],
     sub: "Analizamos cómo trabajáis y te entregamos un plan de acción concreto, hecho para tu empresa, no una plantilla.",
     price: `${price} + IVA`,
@@ -95,8 +93,6 @@ function content(lang) {
   const en = {
     title: "AI Audit for Businesses | Arkeon",
     description: `Find out where AI can save your company time. Analysis session and written action plan for ${price} + VAT.`,
-    nav: ["Services", "Work", "About", "Audit"],
-    call: "Book a call",
     h1: ["Find out where AI can", "save your company time."],
     sub: "We look at how you work and hand you a concrete action plan built for your business, not a template.",
     price: `${price} + VAT`,
@@ -192,21 +188,6 @@ ${items.map((i) => `                <li>${i}</li>`).join("\n")}
     ${UMAMI}
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          ${LOGO}
-        </a>
-        <nav class="main-nav">
-          <a href="/#services" class="nav-item">${c.nav[0]}</a>
-          <a href="/#work" class="nav-item">${c.nav[1]}</a>
-          <a href="/#about" class="nav-item">${c.nav[2]}</a>
-          <a href="${URLS[lang]}" class="nav-item" aria-current="page">${c.nav[3]}</a>
-        </nav>
-        <a href="/#contact-form" class="nav-cta">${c.call}</a>
-      </div>
-    </header>
-
     <div class="lang-sw">
       ${langBtn("en", "gb", "English")}
       ${langBtn("es", "es", "Español")}
@@ -215,6 +196,7 @@ ${items.map((i) => `                <li>${i}</li>`).join("\n")}
     <main id="top">
       <section class="hero">
         <div class="wrap hero-inner">
+          <div class="audit-logo">${LOGO}</div>
           <h1>${c.h1[0]} <em>${c.h1[1]}</em></h1>
           <p class="hero-sub">${c.sub}</p>
           ${price}
@@ -310,9 +292,9 @@ ${c.faq.map(([q, a]) => `            <div class="faq-item">
           <p>${c.legalBy}</p>
           <p>${c.legalPrice}</p>
           <p>
-            <a href="/terminos.html">${c.links[2]}</a> ·
-            <a href="/privacidad.html">${c.links[1]}</a> ·
-            <a href="/aviso-legal.html">${c.links[0]}</a>
+            <a href="/terminos.html" target="_blank" rel="noopener">${c.links[2]}</a> ·
+            <a href="/privacidad.html" target="_blank" rel="noopener">${c.links[1]}</a> ·
+            <a href="/aviso-legal.html" target="_blank" rel="noopener">${c.links[0]}</a>
           </p>
         </div>
       </section>
@@ -321,14 +303,6 @@ ${c.faq.map(([q, a]) => `            <div class="faq-item">
     <footer>
       <div class="wrap footer-inner">
         <p class="footer-copy">&copy; 2026 ${cfg.COMPANY} · arkeondata.com</p>
-        <div class="footer-links">
-          <a href="${URLS[lang]}">${c.nav[3]}</a>
-          <a href="/aviso-legal.html">${c.links[0]}</a>
-          <a href="/privacidad.html">${c.links[1]}</a>
-          <a href="/terminos.html">${c.links[2]}</a>
-          <a href="https://www.linkedin.com/in/hugo-prado-romero" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="/#contact-form">${c.call}</a>
-        </div>
       </div>
     </footer>
 
@@ -338,7 +312,7 @@ ${c.faq.map(([q, a]) => `            <div class="faq-item">
     </a>
 
     <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite">
-      <p>${c.cookie((t) => `<a href="/privacidad.html">${t}</a>`)}</p>
+      <p>${c.cookie((t) => `<a href="/privacidad.html" target="_blank" rel="noopener">${t}</a>`)}</p>
       <div class="cookie-banner-actions">
         <button class="cookie-btn cookie-btn-reject" onclick="setCookieConsent(false)">${c.cookieBtns[0]}</button>
         <button class="cookie-btn cookie-btn-accept" onclick="setCookieConsent(true)">${c.cookieBtns[1]}</button>

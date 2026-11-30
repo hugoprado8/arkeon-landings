@@ -81,3 +81,9 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.hero {
+  padding-top: 2rem;
+}
+.audit-logo {
+  margin-bottom: 4.5rem;
+}

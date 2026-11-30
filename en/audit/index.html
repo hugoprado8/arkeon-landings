@@ -60,10 +60,19 @@
     </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <svg
+    <div class="lang-sw">
+      <button class="active" onclick="location.href='/en/audit/'" title="English">
+        <img src="https://flagcdn.com/gb.svg" alt="EN" class="flag-img" />
+      </button>
+      <button onclick="location.href='/auditoria/'" title="Español">
+        <img src="https://flagcdn.com/es.svg" alt="ES" class="flag-img" />
+      </button>
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="audit-logo"><svg
             class="brand-logo"
             viewBox="5 30 865 162"
             xmlns="http://www.w3.org/2000/svg"
@@ -105,30 +114,7 @@
             >
               Arkeon
             </text>
-          </svg>
-        </a>
-        <nav class="main-nav">
-          <a href="/#services" class="nav-item">Services</a>
-          <a href="/#work" class="nav-item">Work</a>
-          <a href="/#about" class="nav-item">About</a>
-          <a href="/en/audit/" class="nav-item" aria-current="page">Audit</a>
-        </nav>
-        <a href="/#contact-form" class="nav-cta">Book a call</a>
-      </div>
-    </header>
-
-    <div class="lang-sw">
-      <button class="active" onclick="location.href='/en/audit/'" title="English">
-        <img src="https://flagcdn.com/gb.svg" alt="EN" class="flag-img" />
-      </button>
-      <button onclick="location.href='/auditoria/'" title="Español">
-        <img src="https://flagcdn.com/es.svg" alt="ES" class="flag-img" />
-      </button>
-    </div>
-
-    <main id="top">
-      <section class="hero">
-        <div class="wrap hero-inner">
+          </svg></div>
           <h1>Find out where AI can <em>save your company time.</em></h1>
           <p class="hero-sub">We look at how you work and hand you a concrete action plan built for your business, not a template.</p>
           <div class="audit-price">
@@ -285,9 +271,9 @@
           <p>Service provided by Archeon Data, S.L. · Tax ID (NIF) B26592865 · Barcelona</p>
           <p>Price: €50 + VAT (21%), total €60.50</p>
           <p>
-            <a href="/terminos.html">Terms of use</a> ·
-            <a href="/privacidad.html">Privacy</a> ·
-            <a href="/aviso-legal.html">Legal notice</a>
+            <a href="/terminos.html" target="_blank" rel="noopener">Terms of use</a> ·
+            <a href="/privacidad.html" target="_blank" rel="noopener">Privacy</a> ·
+            <a href="/aviso-legal.html" target="_blank" rel="noopener">Legal notice</a>
           </p>
         </div>
       </section>
@@ -296,14 +282,6 @@
     <footer>
       <div class="wrap footer-inner">
         <p class="footer-copy">&copy; 2026 Archeon Data, S.L. · arkeondata.com</p>
-        <div class="footer-links">
-          <a href="/en/audit/">Audit</a>
-          <a href="/aviso-legal.html">Legal notice</a>
-          <a href="/privacidad.html">Privacy</a>
-          <a href="/terminos.html">Terms of use</a>
-          <a href="https://www.linkedin.com/in/hugo-prado-romero" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="/#contact-form">Book a call</a>
-        </div>
       </div>
     </footer>
 
@@ -320,7 +298,7 @@
     </a>
 
     <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite">
-      <p>We use Umami, a cookie-less analytics tool, to understand aggregate site usage. You can accept or reject it. More info in our <a href="/privacidad.html">Privacy Policy</a>.</p>
+      <p>We use Umami, a cookie-less analytics tool, to understand aggregate site usage. You can accept or reject it. More info in our <a href="/privacidad.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
       <div class="cookie-banner-actions">
         <button class="cookie-btn cookie-btn-reject" onclick="setCookieConsent(false)">Reject</button>
         <button class="cookie-btn cookie-btn-accept" onclick="setCookieConsent(true)">Accept</button>

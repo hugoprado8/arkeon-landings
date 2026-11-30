@@ -60,10 +60,19 @@
     </script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/">
-          <svg
+    <div class="lang-sw">
+      <button onclick="location.href='/en/audit/'" title="English">
+        <img src="https://flagcdn.com/gb.svg" alt="EN" class="flag-img" />
+      </button>
+      <button class="active" onclick="location.href='/auditoria/'" title="Español">
+        <img src="https://flagcdn.com/es.svg" alt="ES" class="flag-img" />
+      </button>
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <div class="wrap hero-inner">
+          <div class="audit-logo"><svg
             class="brand-logo"
             viewBox="5 30 865 162"
             xmlns="http://www.w3.org/2000/svg"
@@ -105,30 +114,7 @@
             >
               Arkeon
             </text>
-          </svg>
-        </a>
-        <nav class="main-nav">
-          <a href="/#services" class="nav-item">Servicios</a>
-          <a href="/#work" class="nav-item">Proyectos</a>
-          <a href="/#about" class="nav-item">Nosotros</a>
-          <a href="/auditoria/" class="nav-item" aria-current="page">Auditoría</a>
-        </nav>
-        <a href="/#contact-form" class="nav-cta">Agendar llamada</a>
-      </div>
-    </header>
-
-    <div class="lang-sw">
-      <button onclick="location.href='/en/audit/'" title="English">
-        <img src="https://flagcdn.com/gb.svg" alt="EN" class="flag-img" />
-      </button>
-      <button class="active" onclick="location.href='/auditoria/'" title="Español">
-        <img src="https://flagcdn.com/es.svg" alt="ES" class="flag-img" />
-      </button>
-    </div>
-
-    <main id="top">
-      <section class="hero">
-        <div class="wrap hero-inner">
+          </svg></div>
           <h1>Descubre dónde la IA puede <em>ahorrar tiempo en tu empresa.</em></h1>
           <p class="hero-sub">Analizamos cómo trabajáis y te entregamos un plan de acción concreto, hecho para tu empresa, no una plantilla.</p>
           <div class="audit-price">
@@ -285,9 +271,9 @@
           <p>Servicio prestado por Archeon Data, S.L. · NIF B26592865 · Barcelona</p>
           <p>Precio: 50 € + IVA (21%), total 60,50 €</p>
           <p>
-            <a href="/terminos.html">Términos de uso</a> ·
-            <a href="/privacidad.html">Privacidad</a> ·
-            <a href="/aviso-legal.html">Aviso legal</a>
+            <a href="/terminos.html" target="_blank" rel="noopener">Términos de uso</a> ·
+            <a href="/privacidad.html" target="_blank" rel="noopener">Privacidad</a> ·
+            <a href="/aviso-legal.html" target="_blank" rel="noopener">Aviso legal</a>
           </p>
         </div>
       </section>
@@ -296,14 +282,6 @@
     <footer>
       <div class="wrap footer-inner">
         <p class="footer-copy">&copy; 2026 Archeon Data, S.L. · arkeondata.com</p>
-        <div class="footer-links">
-          <a href="/auditoria/">Auditoría</a>
-          <a href="/aviso-legal.html">Aviso legal</a>
-          <a href="/privacidad.html">Privacidad</a>
-          <a href="/terminos.html">Términos de uso</a>
-          <a href="https://www.linkedin.com/in/hugo-prado-romero" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="/#contact-form">Agendar llamada</a>
-        </div>
       </div>
     </footer>
 
@@ -320,7 +298,7 @@
     </a>
 
     <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite">
-      <p>Usamos Umami, una herramienta de analítica sin cookies de seguimiento individual, para entender de forma agregada cómo se usa la web. Puedes aceptarlo o rechazarlo. Más info en nuestra <a href="/privacidad.html">Política de Privacidad</a>.</p>
+      <p>Usamos Umami, una herramienta de analítica sin cookies de seguimiento individual, para entender de forma agregada cómo se usa la web. Puedes aceptarlo o rechazarlo. Más info en nuestra <a href="/privacidad.html" target="_blank" rel="noopener">Política de Privacidad</a>.</p>
       <div class="cookie-banner-actions">
         <button class="cookie-btn cookie-btn-reject" onclick="setCookieConsent(false)">Rechazar</button>
         <button class="cookie-btn cookie-btn-accept" onclick="setCookieConsent(true)">Aceptar</button>
