@@ -40,7 +40,6 @@ function content(lang) {
     description: `Descubre dónde la IA puede ahorrar tiempo en tu empresa. Sesión de análisis y plan de acción por escrito por ${price} + IVA.`,
     nav: ["Servicios", "Proyectos", "Nosotros", "Auditoría"],
     call: "Agendar llamada",
-    kicker: "Auditoría de IA",
     h1: ["Descubre dónde la IA puede", "ahorrar tiempo en tu empresa."],
     sub: "Analizamos cómo trabajáis y te entregamos un plan de acción concreto, hecho para tu empresa, no una plantilla.",
     price: `${price} + IVA`,
@@ -99,7 +98,6 @@ function content(lang) {
     description: `Find out where AI can save your company time. Analysis session and written action plan for ${price} + VAT.`,
     nav: ["Services", "Work", "About", "Audit"],
     call: "Book a call",
-    kicker: "AI Audit",
     h1: ["Find out where AI can", "save your company time."],
     sub: "We look at how you work and hand you a concrete action plan built for your business, not a template.",
     price: `${price} + VAT`,
@@ -163,7 +161,7 @@ function page(lang) {
   const price = `<div class="audit-price">
               <s class="audit-price-original"><span class="sr-only">${c.originalLabel} </span>${money(cfg.AUDIT_ORIGINAL_PRICE, lang)}</s>
               <span class="audit-price-value">${c.price}</span>
-              <span class="step2-header-badge audit-price-label">${c.priceLabel}</span>
+              <span class="audit-price-label">${c.priceLabel}</span>
             </div>`;
   const points = (items, cls = "") =>
     `<ul class="service-points${cls}">
@@ -220,7 +218,6 @@ ${items.map((i) => `                <li>${i}</li>`).join("\n")}
     <main id="top">
       <section class="hero">
         <div class="wrap hero-inner">
-          <p class="section-label">${c.kicker}</p>
           <h1>${c.h1[0]} <em>${c.h1[1]}</em></h1>
           <p class="hero-sub">${c.sub}</p>
           ${price}

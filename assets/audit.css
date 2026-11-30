@@ -5,9 +5,9 @@
 }
 .audit-price {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.75rem 1rem;
+  gap: 0.35rem 0.9rem;
   margin-bottom: 0.75rem;
 }
 .audit-price-value {
@@ -17,7 +17,9 @@
   line-height: 1.1;
 }
 .audit-price-label {
-  margin-bottom: 0;
+  color: var(--muted-light);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 .audit-discount {
   color: var(--muted-light);
