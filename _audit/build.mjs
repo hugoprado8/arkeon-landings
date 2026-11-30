@@ -43,7 +43,6 @@ function content(lang) {
     h1: ["Descubre dónde la IA puede", "ahorrar tiempo en tu empresa."],
     sub: "Analizamos cómo trabajáis y te entregamos un plan de acción concreto, hecho para tu empresa, no una plantilla.",
     price: `${price} + IVA`,
-    priceLabel: cfg.AUDIT_PRICE_LABEL_ES,
     originalLabel: "Precio original:",
     discount: `Si después hacemos el proyecto juntos, los ${price} se descuentan.`,
     cta: "Reservar auditoría",
@@ -101,7 +100,6 @@ function content(lang) {
     h1: ["Find out where AI can", "save your company time."],
     sub: "We look at how you work and hand you a concrete action plan built for your business, not a template.",
     price: `${price} + VAT`,
-    priceLabel: cfg.AUDIT_PRICE_LABEL_EN,
     originalLabel: "Original price:",
     discount: `If we then build the project together, the ${price} is deducted.`,
     cta: "Book the audit",
@@ -161,7 +159,6 @@ function page(lang) {
   const price = `<div class="audit-price">
               <s class="audit-price-original"><span class="sr-only">${c.originalLabel} </span>${money(cfg.AUDIT_ORIGINAL_PRICE, lang)}</s>
               <span class="audit-price-value">${c.price}</span>
-              <span class="audit-price-label">${c.priceLabel}</span>
             </div>`;
   const points = (items, cls = "") =>
     `<ul class="service-points${cls}">

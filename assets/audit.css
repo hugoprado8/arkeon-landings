@@ -16,11 +16,6 @@
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.audit-price-label {
-  color: var(--muted-light);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
 .audit-discount {
   color: var(--muted-light);
   line-height: 1.6;
