@@ -3,10 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Arkeon — Desarrollo e IA</title>
+    <title>Arkeon | IA para empresas y software a medida</title>
     <meta
       name="description"
-      content="Desarrollamos software a medida e integramos IA en productos digitales. Desde MVPs hasta plataformas de producción escalables."
+      content="Te ayudamos a aplicar la IA en tu empresa: automatizamos presupuestos, pedidos y tareas repetitivas sobre los programas que ya usas."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://arkeondata.com/" />
+    <meta property="og:title" content="Arkeon | IA para empresas y software a medida" />
+    <meta
+      property="og:description"
+      content="Te ayudamos a aplicar la IA en tu empresa: automatizamos presupuestos, pedidos y tareas repetitivas sobre los programas que ya usas."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -281,6 +288,24 @@
           padding: 0.5rem 0.5rem 0.5rem 1rem;
         }
       }
+      /* Móvil: logo y CTA caben dentro de la píldora */
+      @media (max-width: 480px) {
+        .header-inner {
+          gap: 0.75rem;
+        }
+        .brand-logo {
+          height: 26px;
+        }
+      }
+      @media (max-width: 374px) {
+        .brand-logo {
+          height: 21px;
+        }
+        .nav-cta {
+          padding: 0.5rem 0.8rem;
+          font-size: 0.78rem;
+        }
+      }
 
       /* ========================
          SECTIONS
@@ -292,7 +317,7 @@
         border-top: 1px solid var(--divider);
       }
       /* Alternancia de fondos: base / surface-2 / base… */
-      .stats-section,
+      #familiar,
       #work,
       #about,
       #contact-form,
@@ -346,7 +371,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        /* termina transparente justo en el borde inferior: sin costura con el ticker */
+        /* termina transparente justo en el borde inferior: sin costura con .hero-fade */
         background: radial-gradient(
           ellipse 60% 28% at 50% 68%,
           var(--hero-horizon) 0%,
@@ -354,9 +379,9 @@
         );
         pointer-events: none;
       }
-      /* El ticker continúa el fade y lo devuelve a la base */
-      .ticker-wrap {
-        border-top: 0 !important;
+      /* Franja que continúa el fade del hero y lo devuelve a la base */
+      .hero-fade {
+        height: 86px;
         background: linear-gradient(
           to bottom,
           var(--hero-fade-end) 0%,
@@ -387,10 +412,10 @@
         z-index: 1;
       }
       h1 {
-        font-size: clamp(3rem, 7vw, 5.5rem);
+        font-size: clamp(2.35rem, 5.2vw, 4.25rem);
         font-weight: 800;
         letter-spacing: -0.04em;
-        line-height: 1;
+        line-height: 1.05;
         color: var(--text);
         margin-bottom: 2rem;
       }
@@ -453,9 +478,7 @@
          ======================== */
       .ticker-wrap {
         overflow: hidden;
-        padding: 2rem 0;
-        border-top: 1px solid var(--divider);
-        border-bottom: 1px solid var(--divider);
+        margin-top: 2.5rem;
         -webkit-mask-image: linear-gradient(
           to right,
           transparent,
@@ -474,13 +497,13 @@
       .ticker-track {
         display: flex;
         align-items: center;
-        gap: 3.5rem;
+        gap: 2rem;
         width: max-content;
         animation: ticker-scroll 30s linear infinite;
       }
       .ticker-item {
         font-family: "JetBrains Mono", monospace;
-        font-size: 0.85rem;
+        font-size: 0.72rem;
         font-weight: 600;
         opacity: 0.5; /* 0.35 no llegaba a AA (≈2.9:1) */
         white-space: nowrap;
@@ -501,48 +524,54 @@
       }
 
       /* ========================
-         STATS / IMPACT
+         OPPORTUNITY
          ======================== */
       .stats-section {
         padding: 6rem 0;
-        border-top: 1px solid var(--divider);
       }
       .stats-header {
         margin-bottom: 4rem;
       }
       .stats-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr;
         gap: 3rem 4rem;
       }
       @media (min-width: 768px) {
         .stats-grid {
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(2, 1fr);
         }
-      }
-      .stat-item {
       }
       .stat-number {
         font-size: clamp(2.5rem, 5vw, 3.5rem);
         font-weight: 800;
         letter-spacing: -0.04em;
-        color: var(--brand); /* el "+" / "x" */
+        color: var(--brand); /* "de cada" / "x" */
         line-height: 1;
         margin-bottom: 0.75rem;
       }
-      .stat-number span {
+      .stat-number span span {
         color: var(--text); /* la cifra */
       }
       .stat-label {
         font-weight: 700;
-        font-size: 0.9rem;
+        font-size: 1rem;
+        line-height: 1.6;
         color: var(--text);
-        margin-bottom: 0.4rem;
+        max-width: 440px;
+        margin-bottom: 0.6rem;
       }
       .stat-desc {
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.8rem;
         line-height: 1.6;
+      }
+      .stats-closing {
+        margin-top: 4rem;
+        font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--text);
       }
 
       /* ========================
@@ -613,112 +642,94 @@
         line-height: 1.7;
         flex: 1;
       }
-      .service-stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border);
+      .service-card.is-featured {
+        background: var(--brand-soft);
+        border-color: var(--brand-border-hover);
+        padding: 3rem 2.5rem;
       }
-      .service-pill {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--border);
+      .service-card.is-featured .service-title {
+        font-size: 1.6rem;
+      }
+      .services-stack {
+        grid-template-columns: 1fr;
+      }
+      .service-points {
+        list-style: none;
+        display: grid;
+        gap: 1rem 2.5rem;
+      }
+      @media (min-width: 900px) {
+        .service-points {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .service-points li {
+        position: relative;
+        padding-left: 1.6rem;
         color: var(--muted-light);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.7rem;
-        font-weight: 600;
-        padding: 0.25rem 0.6rem;
-        border-radius: 4px;
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+      .service-points li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--brand-light);
+        font-weight: 700;
+      }
+      .service-note {
+        padding-top: 1.25rem;
+        margin-top: 0.5rem;
+        border-top: 1px solid var(--brand-border);
+        color: var(--text);
+        font-weight: 700;
+        line-height: 1.6;
       }
 
       /* ========================
          PORTFOLIO / WORK
          ======================== */
-      .portfolio-header {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 2rem;
-        margin-bottom: 4rem;
-        flex-wrap: wrap;
-      }
-      .portfolio-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-      @media (min-width: 768px) {
-        .portfolio-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-      }
-      @media (min-width: 1100px) {
-        .portfolio-grid {
-          grid-template-columns: repeat(3, 1fr);
-        }
+      .portfolio-list {
+        border-top: 1px solid var(--border);
       }
       .portfolio-card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        padding: 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-        cursor: pointer;
-        transition:
-          border-color 0.25s,
-          background 0.25s,
-          transform 0.2s;
-      }
-      .portfolio-card:hover {
-        border-color: var(--brand-border-hover);
-        transform: translateY(-2px);
-      }
-      .portfolio-logo-wrap {
-        height: 52px;
-        display: flex;
+        border-bottom: 1px solid var(--border);
+        padding: 1.1rem 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
         align-items: center;
+        gap: 0.3rem 1rem;
+        cursor: pointer;
       }
-      .portfolio-logo-wrap img {
-        max-height: 100%;
-        max-width: 160px;
-        object-fit: contain;
-        object-position: left center;
-      }
-      .portfolio-logo-text {
-        font-size: 1.3rem;
+      .portfolio-name {
+        font-size: 1rem;
         font-weight: 800;
         color: var(--text);
-        letter-spacing: -0.02em;
+        transition: color 0.2s;
+      }
+      .portfolio-card:hover .portfolio-name {
+        color: var(--brand-light);
       }
       .portfolio-tagline {
-        color: var(--muted-light);
+        color: var(--muted);
         font-size: 0.92rem;
-        line-height: 1.6;
-        flex: 1;
+        line-height: 1.5;
+        grid-column: 1 / -1;
       }
-      .portfolio-card-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 1rem;
-        border-top: 1px solid var(--border);
+      @media (min-width: 768px) {
+        .portfolio-card {
+          grid-template-columns: 180px 1fr auto;
+        }
+        .portfolio-tagline {
+          grid-column: 2;
+          grid-row: 1;
+        }
       }
       .portfolio-category {
         font-size: 0.72rem;
         color: var(--brand-light);
         font-weight: 600;
         font-family: "JetBrains Mono", monospace;
-      }
-      .portfolio-see-more {
-        font-size: 0.78rem;
-        color: var(--muted);
-        font-family: "JetBrains Mono", monospace;
-        transition: color 0.2s;
-      }
-      .portfolio-card:hover .portfolio-see-more {
-        color: var(--brand-light);
       }
       .stack-pill {
         background: rgba(255, 255, 255, 0.05);
@@ -1668,28 +1679,18 @@
         <div class="wrap hero-inner">
           <h1>
             <span class="es"
-              >Desarrollo e IA<br />para productos<br /><em
-                >de alto impacto</em
-              ></span
+              >La IA puede ahorrar horas a tu empresa cada semana.
+              <em>El reto es saber dónde.</em></span
             >
             <span class="en"
-              >Software & AI<br />for products that<br /><em
-                >truly scale</em
-              ></span
+              >AI can save your company hours every week.
+              <em>The challenge is knowing where.</em></span
             >
           </h1>
 
           <p class="hero-sub">
-            <span class="es"
-              >Diseñamos y construimos software a medida, integramos
-              inteligencia artificial y llevamos tus ideas desde el MVP hasta
-              producción escalable.</span
-            >
-            <span class="en"
-              >We design and build custom software, integrate AI into your
-              product, and take your ideas from MVP to scalable
-              production.</span
-            >
+            <span class="es">Analizamos cómo trabajáis, detectamos dónde la IA da resultados de verdad y la ponemos a funcionar sobre los programas que ya usáis.</span>
+            <span class="en">We look at how you work, find where AI delivers real results and put it to work on the tools you already use.</span>
           </p>
 
           <div class="hero-actions">
@@ -1697,169 +1698,117 @@
               href="#contact-form"
               class="btn-primary"
             >
-              <span class="es">Agendar llamada →</span>
+              <span class="es">Reservar llamada →</span>
               <span class="en">Book a call →</span>
             </a>
-            <a href="#work" class="btn-secondary">
-              <span class="es">Ver proyectos ↓</span>
-              <span class="en">See our work ↓</span>
+            <a href="#process" class="btn-secondary">
+              <span class="es">Ver cómo funciona ↓</span>
+              <span class="en">See how it works ↓</span>
             </a>
           </div>
         </div>
       </section>
+      <div class="hero-fade" aria-hidden="true"></div>
 
-      <!-- ==================== TICKER ==================== -->
-      <div class="ticker-wrap">
-        <div class="ticker-track">
-          <span class="ticker-item">React</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Next.js</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Node.js</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">TypeScript</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Python</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">FastAPI</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Claude API</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">OpenAI</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">LangChain</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Supabase</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">PostgreSQL</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Stripe</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Vercel</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Railway</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">React Native</span
-          ><span class="ticker-sep">·</span>
-          <!-- duplicate for seamless loop -->
-          <span class="ticker-item">React</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Next.js</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Node.js</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">TypeScript</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Python</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">FastAPI</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Claude API</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">OpenAI</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">LangChain</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Supabase</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">PostgreSQL</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Stripe</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Vercel</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">Railway</span
-          ><span class="ticker-sep">·</span>
-          <span class="ticker-item">React Native</span
-          ><span class="ticker-sep">·</span>
-        </div>
-      </div>
-
-      <!-- ==================== STATS ==================== -->
-      <section class="stats-section">
+      <!-- ==================== OPPORTUNITY ==================== -->
+      <section class="stats-section" id="opportunity">
         <div class="wrap">
           <div class="stats-header">
             <p class="section-label">
-              <span class="es">Impacto</span>
-              <span class="en">Impact</span>
+              <span class="es">El momento</span>
+              <span class="en">The moment</span>
             </p>
             <h2 class="section-headline">
-              <span class="es"
-                >Simplificamos el proceso<br />y entregamos resultados.</span
-              >
-              <span class="en"
-                >We simplify the process<br />and deliver results.</span
-              >
+              <span class="es">Tu competencia ya está empezando.</span>
+              <span class="en">Your competitors are already starting.</span>
             </h2>
           </div>
 
           <div class="stats-grid">
             <div class="stat-item">
-              <div class="stat-number">+<span>20</span></div>
+              <div class="stat-number">
+                <span class="es"><span>1</span> de cada <span>3</span></span>
+                <span class="en"><span>1</span> in <span>3</span></span>
+              </div>
               <div class="stat-label">
-                <span class="es">Proyectos lanzados</span>
-                <span class="en">Projects launched</span>
+                <span class="es">empresas españolas de 10 o más empleados ya usa IA. Hace un año era 1 de cada 5.</span>
+                <span class="en">Spanish companies with 10+ employees already use AI. A year ago it was 1 in 5.</span>
               </div>
               <div class="stat-desc">
-                <span class="es"
-                  >Desde webs y apps hasta plataformas SaaS con foco en calidad
-                  y escalabilidad.</span
-                >
-                <span class="en"
-                  >From web apps to SaaS platforms, always focused on quality
-                  and scalability.</span
-                >
+                <span class="es">Fuente: INE, Encuesta de uso de TIC en las empresas, 1T 2025 y 1T 2026</span>
+                <span class="en">Source: INE (Spanish National Statistics Institute), Survey on ICT use in companies, Q1 2025 and Q1 2026</span>
               </div>
             </div>
             <div class="stat-item">
-              <div class="stat-number">+<span>10</span></div>
+              <div class="stat-number">
+                <span class="es"><span>7,2</span>x</span>
+                <span class="en"><span>7.2</span>x</span>
+              </div>
               <div class="stat-label">
-                <span class="es">Industrias diferentes</span>
-                <span class="en">Different industries</span>
+                <span class="es">más ingresos y eficiencias gracias a la IA obtienen las empresas más avanzadas en IA frente al resto.</span>
+                <span class="en">more AI-driven revenue and efficiency gains for the most AI-mature companies compared with the rest.</span>
               </div>
               <div class="stat-desc">
-                <span class="es"
-                  >CRM, logística, hostelería, energía, medios… soluciones que
-                  se adaptan a cualquier contexto.</span
-                >
-                <span class="en"
-                  >CRM, logistics, hospitality, energy, media… solutions that
-                  adapt to any context.</span
-                >
+                <span class="es">Fuente: PwC, Estudio de rendimiento de la IA</span>
+                <span class="en">Source: PwC, AI Performance Study</span>
               </div>
             </div>
-            <div class="stat-item">
-              <div class="stat-number"><span>5</span>+</div>
-              <div class="stat-label">
-                <span class="es">Años de experiencia</span>
-                <span class="en">Years of experience</span>
+          </div>
+
+          <p class="stats-closing">
+            <span class="es">La diferencia no está en tener IA, sino en saber dónde aplicarla.</span>
+            <span class="en">The difference isn't having AI, it's knowing where to apply it.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SOUND FAMILIAR? ==================== -->
+      <section class="section" id="familiar">
+        <div class="wrap">
+          <h2 class="section-headline">
+            <span class="es">¿Te suena?</span>
+            <span class="en">Sound familiar?</span>
+          </h2>
+
+          <div class="services-layout">
+            <div class="service-card">
+              <div class="service-title">
+                <span class="es">Lo probamos con ChatGPT y se quedó en nada</span>
+                <span class="en">We tried ChatGPT and it went nowhere</span>
               </div>
-              <div class="stat-desc">
-                <span class="es"
-                  >Equipo con experiencia real como founders y técnicos en
-                  productos de alto crecimiento.</span
-                >
-                <span class="en"
-                  >Team with real experience as founders and engineers in
-                  high-growth products.</span
-                >
+              <div class="service-desc">
+                <span class="es">Útil para un email, pero no conoce vuestros datos ni trabaja con vuestros programas.</span>
+                <span class="en">Useful for an email, but it doesn't know your data or work with your tools.</span>
               </div>
             </div>
-            <div class="stat-item">
-              <div class="stat-number">x<span>2</span></div>
-              <div class="stat-label">
-                <span class="es">Velocidad de entrega</span>
-                <span class="en">Delivery speed</span>
+            <div class="service-card">
+              <div class="service-title">
+                <span class="es">Horas copiando datos de un sitio a otro</span>
+                <span class="en">Hours copying data from one place to another</span>
               </div>
-              <div class="stat-desc">
-                <span class="es"
-                  >Procesos ágiles y equipos multidisciplinares: lanzamos en
-                  semanas, no en meses.</span
-                >
-                <span class="en"
-                  >Agile processes and multidisciplinary teams: we launch in
-                  weeks, not months.</span
-                >
+              <div class="service-desc">
+                <span class="es">Pedidos, albaranes y facturas que alguien pica a mano cada semana.</span>
+                <span class="en">Orders, delivery notes and invoices someone types in by hand every week.</span>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-title">
+                <span class="es">Presupuestos que tardan en salir</span>
+                <span class="en">Quotes that take too long</span>
+              </div>
+              <div class="service-desc">
+                <span class="es">Cada presupuesto que se retrasa es una venta que se enfría.</span>
+                <span class="en">Every delayed quote is a sale that cools down.</span>
+              </div>
+            </div>
+            <div class="service-card">
+              <div class="service-title">
+                <span class="es">La oficina no da abasto</span>
+                <span class="en">The office can't keep up</span>
+              </div>
+              <div class="service-desc">
+                <span class="es">La empresa crece y la administración se convierte en el cuello de botella.</span>
+                <span class="en">The business grows and admin becomes the bottleneck.</span>
               </div>
             </div>
           </div>
@@ -1874,128 +1823,131 @@
             <span class="en">Services</span>
           </p>
           <h2 class="section-headline">
-            <span class="es"
-              >Convertimos ideas<br />en productos de alto impacto</span
-            >
-            <span class="en">We turn ideas<br />into high-impact products</span>
+            <span class="es">Cómo te ayudamos</span>
+            <span class="en">How we help</span>
           </h2>
-          <p class="section-sub" style="margin-top: 0.75rem">
-            <span class="es"
-              >Cubrimos todo el ciclo: diseño, desarrollo, integración de IA e
-              infraestructura. Un equipo, un proyecto, cero fricciones.</span
-            >
-            <span class="en"
-              >We cover the full cycle: design, development, AI integration, and
-              infrastructure. One team, one project, zero friction.</span
-            >
-          </p>
 
-          <div class="services-layout">
-            <div class="service-card">
-              <div class="service-icon">⚙️</div>
-              <div class="service-title">
-                <span class="es">Plataformas SaaS</span>
-                <span class="en">SaaS Platforms</span>
-              </div>
-              <div class="service-desc">
-                <span class="es"
-                  >Arquitectura escalable para productos B2B y B2C con
-                  multi-tenancy, suscripciones, billing y portales de
-                  clientes.</span
-                >
-                <span class="en"
-                  >Scalable architecture for B2B and B2C products with
-                  multi-tenancy, subscriptions, billing, and customer
-                  portals.</span
-                >
-              </div>
-              <div class="service-stack">
-                <span class="service-pill">Node.js</span>
-                <span class="service-pill">Stripe</span>
-                <span class="service-pill">Supabase</span>
-                <span class="service-pill">PostgreSQL</span>
-                <span class="service-pill">Multi-tenant</span>
-              </div>
-            </div>
-
-            <div class="service-card">
+          <div class="services-layout services-stack">
+            <div class="service-card is-featured">
               <div class="service-icon">🤖</div>
               <div class="service-title">
-                <span class="es">Integración de IA</span>
-                <span class="en">AI Integration</span>
+                <span class="es">IA en la empresa</span>
+                <span class="en">AI for business</span>
               </div>
-              <div class="service-desc">
-                <span class="es"
-                  >Conectamos tu producto con los mejores modelos de lenguaje.
-                  Agentes, automatizaciones, análisis de datos y pipelines de
-                  IA.</span
-                >
-                <span class="en"
-                  >We connect your product to the best language models. Agents,
-                  automations, data analysis, and AI pipelines.</span
-                >
-              </div>
-              <div class="service-stack">
-                <span class="service-pill">Claude API</span>
-                <span class="service-pill">OpenAI</span>
-                <span class="service-pill">LangChain</span>
-                <span class="service-pill">Python</span>
-                <span class="service-pill">FastAPI</span>
-              </div>
+              <ul class="service-points">
+                <li>
+                  <span class="es">Diagnóstico: vemos cómo trabajáis y dónde la IA ahorra tiempo, y dónde no.</span>
+                  <span class="en">Assessment: we see how you work and where AI saves time, and where it doesn't.</span>
+                </li>
+                <li>
+                  <span class="es">Presupuestos en minutos, a partir de un plano, un pedido o una referencia.</span>
+                  <span class="en">Quotes in minutes, from a drawing, an order or a product reference.</span>
+                </li>
+                <li>
+                  <span class="es">Documentos sin picar a mano: pedidos, albaranes y facturas leídos y volcados a vuestro programa.</span>
+                  <span class="en">No more manual data entry: orders, delivery notes and invoices read and loaded into your system.</span>
+                </li>
+                <li>
+                  <span class="es">Asistentes que trabajan con vuestros datos, en un entorno privado.</span>
+                  <span class="en">Assistants that work with your data, in a private environment.</span>
+                </li>
+              </ul>
+              <p class="service-note">
+                <span class="es">Siempre sobre los programas que ya usáis, sin sustituirlos.</span>
+                <span class="en">Always on top of the tools you already use, without replacing them.</span>
+              </p>
             </div>
 
             <div class="service-card">
               <div class="service-icon">🧩</div>
               <div class="service-title">
-                <span class="es">Software a medida</span>
-                <span class="en">Custom Software</span>
+                <span class="es">Desarrollo a medida y SaaS</span>
+                <span class="en">Custom software &amp; SaaS</span>
               </div>
-              <div class="service-desc">
-                <span class="es"
-                  >Software que se adapta a tu empresa y a tu caso de uso, no al
-                  revés. Herramientas internas, plataformas y apps construidas
-                  alrededor de cómo trabajas.</span
-                >
-                <span class="en"
-                  >Software that adapts to your company and your use case, not
-                  the other way around. Internal tools, platforms, and apps built
-                  around how you work.</span
-                >
-              </div>
-              <div class="service-stack">
-                <span class="service-pill">React</span>
-                <span class="service-pill">Next.js</span>
-                <span class="service-pill">TypeScript</span>
-                <span class="service-pill">React Native</span>
-                <span class="service-pill">Tailwind</span>
-              </div>
+              <ul class="service-points">
+                <li>
+                  <span class="es">Plataformas SaaS y MVP, de la idea al producto en marcha.</span>
+                  <span class="en">SaaS platforms and MVPs, from idea to live product.</span>
+                </li>
+                <li>
+                  <span class="es">Pagos y suscripciones con Stripe.</span>
+                  <span class="en">Payments and subscriptions with Stripe.</span>
+                </li>
+                <li>
+                  <span class="es">Herramientas internas hechas a la medida de cómo trabajáis.</span>
+                  <span class="en">Internal tools built around how you work.</span>
+                </li>
+                <li>
+                  <span class="es">Integraciones para que vuestros programas se entiendan entre sí.</span>
+                  <span class="en">Integrations so your tools work together.</span>
+                </li>
+              </ul>
             </div>
+          </div>
 
-            <div class="service-card">
-              <div class="service-icon">🔌</div>
-              <div class="service-title">
-                <span class="es">Backend & APIs</span>
-                <span class="en">Backend & APIs</span>
-              </div>
-              <div class="service-desc">
-                <span class="es"
-                  >Backends robustos, APIs REST y GraphQL, integraciones con
-                  terceros e infraestructura cloud optimizada para
-                  producción.</span
-                >
-                <span class="en"
-                  >Robust backends, REST and GraphQL APIs, third-party
-                  integrations, and cloud infrastructure optimized for
-                  production.</span
-                >
-              </div>
-              <div class="service-stack">
-                <span class="service-pill">Node.js</span>
-                <span class="service-pill">Django</span>
-                <span class="service-pill">FastAPI</span>
-                <span class="service-pill">Vercel</span>
-                <span class="service-pill">Railway</span>
-              </div>
+          <div class="ticker-wrap">
+            <div class="ticker-track">
+              <span class="ticker-item">React</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Next.js</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Node.js</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">TypeScript</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Python</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">FastAPI</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Claude API</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">OpenAI</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">LangChain</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Supabase</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">PostgreSQL</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Stripe</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Vercel</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Railway</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">React Native</span
+              ><span class="ticker-sep">·</span>
+              <!-- duplicate for seamless loop -->
+              <span class="ticker-item">React</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Next.js</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Node.js</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">TypeScript</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Python</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">FastAPI</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Claude API</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">OpenAI</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">LangChain</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Supabase</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">PostgreSQL</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Stripe</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Vercel</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">Railway</span
+              ><span class="ticker-sep">·</span>
+              <span class="ticker-item">React Native</span
+              ><span class="ticker-sep">·</span>
             </div>
           </div>
         </div>
@@ -2004,183 +1956,89 @@
       <!-- ==================== WORK ==================== -->
       <section class="section" id="work">
         <div class="wrap">
-          <div class="portfolio-header">
-            <div>
-              <p class="section-label">
-                <span class="es">Nuestro trabajo</span>
-                <span class="en">Our work</span>
-              </p>
-              <h2 class="section-headline">
-                <span class="es">Cómo hemos ayudado<br />a otras empresas</span>
-                <span class="en">How we've helped<br />other companies</span>
-              </h2>
-            </div>
-            <p class="section-sub" style="max-width: 320px">
-              <span class="es"
-                >Proyectos reales, con retos reales y resultados que hablan por
-                sí solos.</span
-              >
-              <span class="en"
-                >Real projects, real challenges, and results that speak for
-                themselves.</span
-              >
-            </p>
-          </div>
+          <p class="section-label">
+            <span class="es">Nuestro trabajo</span>
+            <span class="en">Our work</span>
+          </p>
+          <h2 class="section-headline" style="margin-bottom: 2.5rem">
+            <span class="es">Han confiado en nosotros</span>
+            <span class="en">They trust us</span>
+          </h2>
 
-          <div class="portfolio-grid">
-            <!-- Tweedy -->
-            <article
-              class="portfolio-card"
-              onclick="openPortfolioModal('tweedy')"
-              role="button"
-              tabindex="0"
-              aria-label="Ver proyecto Tweedy"
-            >
-              <div class="portfolio-logo-wrap">
-                <img
-                  src="assets/portfolio/tweedy-logo.png"
-                  alt="Tweedy"
-                  style="max-width: 200px"
-                />
-              </div>
-              <p class="portfolio-tagline">
-                <span class="es"
-                  >SaaS de gestión financiera para autónomos españoles</span
-                >
-                <span class="en"
-                  >Financial management SaaS for Spanish freelancers</span
-                >
-              </p>
-              <div class="portfolio-card-footer">
-                <span class="portfolio-category">FinTech SaaS</span>
-                <span class="portfolio-see-more">
-                  <span class="es">Ver más →</span>
-                  <span class="en">See more →</span>
-                </span>
-              </div>
-            </article>
-
-            <!-- Gastrovisual -->
-            <article
-              class="portfolio-card"
-              onclick="openPortfolioModal('gastrovisual')"
-              role="button"
-              tabindex="0"
-              aria-label="Ver proyecto Gastrovisual"
-            >
-              <div class="portfolio-logo-wrap">
-                <img
-                  src="assets/portfolio/gastrovisual-logo.png"
-                  alt="Gastrovisual"
-                />
-              </div>
-              <p class="portfolio-tagline">
-                <span class="es"
-                  >Ecosistema de pagos completo para SaaS de hostelería</span
-                >
-                <span class="en"
-                  >Full payments ecosystem for a hospitality SaaS</span
-                >
-              </p>
-              <div class="portfolio-card-footer">
-                <span class="portfolio-category">
-                  <span class="es">Pagos &amp; Suscripciones</span>
-                  <span class="en">Payments &amp; Subscriptions</span>
-                </span>
-                <span class="portfolio-see-more">
-                  <span class="es">Ver más →</span>
-                  <span class="en">See more →</span>
-                </span>
-              </div>
-            </article>
-
-            <!-- Endless Racing -->
-            <article
-              class="portfolio-card"
-              onclick="openPortfolioModal('endless')"
-              role="button"
-              tabindex="0"
-              aria-label="Ver proyecto Endless Racing"
-            >
-              <div class="portfolio-logo-wrap">
-                <img
-                  src="assets/portfolio/endlessracing-logo.png"
-                  alt="Endless Racing"
-                />
-              </div>
-              <p class="portfolio-tagline">
-                <span class="es"
-                  >MVP de plataforma comunitaria para atletas</span
-                >
-                <span class="en">Community platform MVP for athletes</span>
-              </p>
-              <div class="portfolio-card-footer">
-                <span class="portfolio-category">
-                  <span class="es">MVP Comunitario</span>
-                  <span class="en">Community MVP</span>
-                </span>
-                <span class="portfolio-see-more">
-                  <span class="es">Ver más →</span>
-                  <span class="en">See more →</span>
-                </span>
-              </div>
-            </article>
-
-            <!-- NAUA -->
-            <article
-              class="portfolio-card"
-              onclick="openPortfolioModal('naua')"
-              role="button"
-              tabindex="0"
-              aria-label="Ver proyecto NAUA"
-            >
-              <div class="portfolio-logo-wrap">
-                <img
-                  src="assets/portfolio/naua-logo.webp"
-                  alt="NAUA"
-                  style="border-radius: 6px"
-                />
-              </div>
-              <p class="portfolio-tagline">
-                <span class="es"
-                  >Plataforma SCADA de monitorización industrial</span
-                >
-                <span class="en">Industrial SCADA monitoring platform</span>
-              </p>
-              <div class="portfolio-card-footer">
-                <span class="portfolio-category">SCADA / Industrial</span>
-                <span class="portfolio-see-more">
-                  <span class="es">Ver más →</span>
-                  <span class="en">See more →</span>
-                </span>
-              </div>
-            </article>
-
-            <!-- Ingenia -->
+          <div class="portfolio-list">
             <article
               class="portfolio-card"
               onclick="openPortfolioModal('ingenia')"
               role="button"
               tabindex="0"
-              aria-label="Ver proyecto Ingenia"
             >
-              <div class="portfolio-logo-wrap">
-                <span class="portfolio-logo-text">Ingenia</span>
-              </div>
+              <span class="portfolio-name">Ingenia</span>
+              <span class="portfolio-category">
+                <span class="es">Automatización IA</span>
+                <span class="en">AI Automation</span>
+              </span>
               <p class="portfolio-tagline">
                 <span class="es">Automatización de contenido con IA</span>
                 <span class="en">AI-powered content automation</span>
               </p>
-              <div class="portfolio-card-footer">
-                <span class="portfolio-category">
-                  <span class="es">Automatización IA</span>
-                  <span class="en">AI Automation</span>
-                </span>
-                <span class="portfolio-see-more">
-                  <span class="es">Ver más →</span>
-                  <span class="en">See more →</span>
-                </span>
-              </div>
+            </article>
+            <article
+              class="portfolio-card"
+              onclick="openPortfolioModal('tweedy')"
+              role="button"
+              tabindex="0"
+            >
+              <span class="portfolio-name">Tweedy</span>
+              <span class="portfolio-category">FinTech SaaS</span>
+              <p class="portfolio-tagline">
+                <span class="es">SaaS de gestión financiera para autónomos españoles</span>
+                <span class="en">Financial management SaaS for Spanish freelancers</span>
+              </p>
+            </article>
+            <article
+              class="portfolio-card"
+              onclick="openPortfolioModal('gastrovisual')"
+              role="button"
+              tabindex="0"
+            >
+              <span class="portfolio-name">Gastrovisual</span>
+              <span class="portfolio-category">
+                <span class="es">Pagos &amp; Suscripciones</span>
+                <span class="en">Payments &amp; Subscriptions</span>
+              </span>
+              <p class="portfolio-tagline">
+                <span class="es">Ecosistema de pagos completo para SaaS de hostelería</span>
+                <span class="en">Full payments ecosystem for a hospitality SaaS</span>
+              </p>
+            </article>
+            <article
+              class="portfolio-card"
+              onclick="openPortfolioModal('endless')"
+              role="button"
+              tabindex="0"
+            >
+              <span class="portfolio-name">Endless Racing</span>
+              <span class="portfolio-category">
+                <span class="es">MVP Comunitario</span>
+                <span class="en">Community MVP</span>
+              </span>
+              <p class="portfolio-tagline">
+                <span class="es">MVP de plataforma comunitaria para atletas</span>
+                <span class="en">Community platform MVP for athletes</span>
+              </p>
+            </article>
+            <article
+              class="portfolio-card"
+              onclick="openPortfolioModal('naua')"
+              role="button"
+              tabindex="0"
+            >
+              <span class="portfolio-name">NAUA</span>
+              <span class="portfolio-category">SCADA / Industrial</span>
+              <p class="portfolio-tagline">
+                <span class="es">Plataforma SCADA de monitorización industrial</span>
+                <span class="en">Industrial SCADA monitoring platform</span>
+              </p>
             </article>
           </div>
         </div>
@@ -2221,15 +2079,8 @@
             <span class="en">How we work,<br />without the fuss.</span>
           </h2>
           <p class="section-sub" style="margin-top: 0.75rem">
-            <span class="es"
-              >Primero, una llamada de descubrimiento para entender bien tu
-              proyecto. Después, una propuesta dividida por hitos. Y a partir
-              de ahí, ejecución.</span
-            >
-            <span class="en"
-              >First, a discovery call to really understand your project. Then,
-              a milestone-based proposal. And from there, execution.</span
-            >
+            <span class="es">Primero, una llamada para entender cómo trabajáis. Después, un plan de acción a precio cerrado. Y a partir de ahí, implantación por fases.</span>
+            <span class="en">First, a call to understand how you work. Then, a fixed-price action plan. And from there, a phased rollout.</span>
           </p>
 
           <div class="process-list">
@@ -2237,18 +2088,12 @@
               <span class="process-num">01</span>
               <div class="process-body">
                 <div class="process-title">
-                  <span class="es">Llamada de descubrimiento</span>
-                  <span class="en">Discovery call</span>
+                  <span class="es">Llamada inicial</span>
+                  <span class="en">Intro call</span>
                 </div>
                 <div class="process-desc">
-                  <span class="es"
-                    >Queremos entender bien tu producto, tus objetivos y el reto
-                    técnico al que te enfrentas.</span
-                  >
-                  <span class="en"
-                    >We want to deeply understand your product, your goals, and
-                    the technical challenge you're facing.</span
-                  >
+                  <span class="es">Nos cuentas cómo trabajáis y qué os quita más tiempo.</span>
+                  <span class="en">You tell us how you work and what takes up most of your time.</span>
                 </div>
               </div>
             </div>
@@ -2256,18 +2101,12 @@
               <span class="process-num">02</span>
               <div class="process-body">
                 <div class="process-title">
-                  <span class="es">Propuesta por hitos</span>
-                  <span class="en">Milestone-based proposal</span>
+                  <span class="es">Plan de acción a precio cerrado</span>
+                  <span class="en">Fixed-price action plan</span>
                 </div>
                 <div class="process-desc">
-                  <span class="es"
-                    >Te enviamos una propuesta clara dividida en hitos, cada uno
-                    con su alcance, entregables, plazo y precio.</span
-                  >
-                  <span class="en"
-                    >We send you a clear proposal split into milestones, each
-                    with its own scope, deliverables, timeline, and price.</span
-                  >
+                  <span class="es">Te proponemos dónde aplicar la IA, con plazos e inversión claros desde el principio.</span>
+                  <span class="en">We show you where to apply AI, with clear timelines and investment from day one.</span>
                 </div>
               </div>
             </div>
@@ -2275,19 +2114,12 @@
               <span class="process-num">03</span>
               <div class="process-body">
                 <div class="process-title">
-                  <span class="es">Ejecución del proyecto</span>
-                  <span class="en">Project execution</span>
+                  <span class="es">Implantación por fases</span>
+                  <span class="en">Phased rollout</span>
                 </div>
                 <div class="process-desc">
-                  <span class="es"
-                    >Desarrollamos hito a hito: ves avances constantes, validas
-                    cada entrega y lanzamos contigo a producción.</span
-                  >
-                  <span class="en"
-                    >We build milestone by milestone: you see steady progress,
-                    sign off on each delivery, and we launch to production
-                    together.</span
-                  >
+                  <span class="es">Lo ponemos en marcha por hitos, para que veas resultados en cada fase.</span>
+                  <span class="en">We roll it out milestone by milestone, so you see results at every stage.</span>
                 </div>
               </div>
             </div>
@@ -2317,19 +2149,18 @@
               <p class="founder-text-bio es">
                 Arkeon nace de un equipo que ha estado dentro de otras startups,
                 construyendo productos digitales desde cero: de la idea a los
-                primeros clientes de pago. Sabemos lo que cuesta llegar ahí, y
-                ahora ayudamos a otras startups y empresas a hacer lo mismo:
-                desarrollar software robusto, integrar IA de forma real y llevar
-                sus productos de una prueba de concepto a producción con
-                confianza.
+                primeros clientes de pago. Hoy ponemos esa experiencia al
+                servicio de empresas como la tuya: las ayudamos a aplicar la IA
+                donde de verdad les ahorra tiempo, sobre los programas que ya
+                usan, y a desarrollar software a medida cuando lo necesitan.
               </p>
               <p class="founder-text-bio en">
                 Arkeon was born from a team that has worked inside other
                 startups, building digital products from scratch: from idea to
-                first paying customers. We know what it takes to get there, and
-                now we help other startups and companies do the same: develop
-                robust software, integrate AI meaningfully, and take their
-                products from proof of concept to production with confidence.
+                first paying customers. Today we put that experience to work for
+                companies like yours: we help them apply AI where it really
+                saves time, on the tools they already use, and build custom
+                software when they need it.
               </p>
               <div class="founder-button-group">
                 <a
@@ -2391,143 +2222,68 @@
           <div class="faq-list">
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)">
-                <span class="es">¿Qué servicios ofrecéis?</span>
-                <span class="en">What services do you offer?</span>
+                <span class="es">¿Tengo que cambiar los programas que ya uso?</span>
+                <span class="en">Do I have to change the tools I already use?</span>
                 <em class="faq-icon">+</em>
               </button>
               <div class="faq-answer">
-                <span class="es"
-                  >Desarrollamos plataformas SaaS, integraciones de IA (agentes,
-                  automatizaciones, pipelines de datos), software a medida
-                  adaptado a tu empresa y a tu caso de uso, y backends
-                  escalables.
-                  Cubrimos todo el ciclo de desarrollo, desde la arquitectura
-                  hasta el despliegue y el soporte.</span
-                >
-                <span class="en"
-                  >We develop SaaS platforms, AI integrations (agents,
-                  automations, data pipelines), custom software tailored to your
-                  company and use case, and scalable backends. We cover the full development cycle,
-                  from architecture to deployment and support.</span
-                >
+                <span class="es">No. Trabajamos sobre vuestro programa de gestión y las herramientas que ya usáis, sin sustituirlos.</span>
+                <span class="en">No. We work on top of your management system and the tools you already use, without replacing them.</span>
               </div>
             </div>
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)">
-                <span class="es"
-                  >¿Trabajáis con startups o también con empresas
-                  consolidadas?</span
-                >
-                <span class="en"
-                  >Do you work with startups or also established
-                  companies?</span
-                >
+                <span class="es">¿Mis datos están seguros?</span>
+                <span class="en">Is my data safe?</span>
                 <em class="faq-icon">+</em>
               </button>
               <div class="faq-answer">
-                <span class="es"
-                  >Trabajamos con ambos. Con startups, ayudamos a construir MVPs
-                  sólidos y a escalar rápido. Con empresas más consolidadas, nos
-                  integramos en proyectos existentes, modernizamos arquitecturas
-                  o añadimos capacidades de IA a productos ya en
-                  producción.</span
-                >
-                <span class="en"
-                  >Both. With startups, we help build solid MVPs and scale
-                  quickly. With established companies, we integrate into
-                  existing projects, modernize architectures, or add AI
-                  capabilities to products already in production.</span
-                >
+                <span class="es">Diseñamos cada solución para que vuestros datos estén en un entorno privado y controlado.</span>
+                <span class="en">We design every solution so that your data stays in a private, controlled environment.</span>
               </div>
             </div>
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)">
-                <span class="es"
-                  >¿Podéis integrar IA en un producto que ya existe?</span
-                >
-                <span class="en"
-                  >Can you integrate AI into an existing product?</span
-                >
+                <span class="es">¿Necesito tener un equipo técnico?</span>
+                <span class="en">Do I need a technical team?</span>
                 <em class="faq-icon">+</em>
               </button>
               <div class="faq-answer">
-                <span class="es"
-                  >Sí, es uno de nuestros servicios más demandados. Analizamos
-                  tu arquitectura actual, diseñamos la mejor forma de integrar
-                  los modelos de IA y los conectamos de forma limpia y escalable
-                  a tu producto, sin romper lo que ya funciona.</span
-                >
-                <span class="en"
-                  >Yes, it's one of our most in-demand services. We analyze your
-                  current architecture, design the best way to integrate AI
-                  models, and connect them cleanly and scalably to your product
-                  — without breaking what already works.</span
-                >
+                <span class="es">No. Nos encargamos de todo, de la implantación al acompañamiento.</span>
+                <span class="en">No. We take care of everything, from rollout to ongoing support.</span>
               </div>
             </div>
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)">
-                <span class="es">¿Cuánto suele durar un proyecto?</span>
-                <span class="en">How long does a project usually take?</span>
+                <span class="es">¿Cuánto cuesta?</span>
+                <span class="en">How much does it cost?</span>
                 <em class="faq-icon">+</em>
               </button>
               <div class="faq-answer">
-                <span class="es"
-                  >Depende del alcance. Un MVP o una integración puntual puede
-                  estar listo en 2–4 semanas. Una plataforma SaaS completa puede
-                  llevar de 2 a 4 meses. Siempre enviamos una propuesta con
-                  estimaciones claras antes de empezar.</span
-                >
-                <span class="en"
-                  >It depends on scope. An MVP or a targeted integration can be
-                  ready in 2–4 weeks. A full SaaS platform can take 2 to 4
-                  months. We always send a proposal with clear estimates before
-                  starting.</span
-                >
+                <span class="es">Trabajamos con un precio cerrado por proyecto, dividido en hitos. Lo concretamos tras la primera llamada.</span>
+                <span class="en">We work with a fixed price per project, split into milestones. We confirm it after the first call.</span>
               </div>
             </div>
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)">
-                <span class="es"
-                  >¿Ofrecéis soporte después de entregar el proyecto?</span
-                >
-                <span class="en"
-                  >Do you offer support after delivering the project?</span
-                >
+                <span class="es">¿Cuánto tarda?</span>
+                <span class="en">How long does it take?</span>
                 <em class="faq-icon">+</em>
               </button>
               <div class="faq-answer">
-                <span class="es"
-                  >Sí. Podemos seguir colaborando con mantenimiento evolutivo,
-                  mejoras, nuevas funcionalidades o soporte técnico continuado.
-                  Muchos clientes optan por un acuerdo de acompañamiento técnico
-                  a largo plazo.</span
-                >
-                <span class="en"
-                  >Yes. We can continue collaborating with evolutionary
-                  maintenance, improvements, new features, or ongoing technical
-                  support. Many clients opt for a long-term technical
-                  partnership agreement.</span
-                >
+                <span class="es">Una primera automatización puede estar en marcha en pocas semanas. Los proyectos más amplios se hacen por fases.</span>
+                <span class="en">A first automation can be up and running in a few weeks. Larger projects are done in phases.</span>
               </div>
             </div>
             <div class="faq-item">
               <button class="faq-question" onclick="toggleFaq(this)">
-                <span class="es">¿Cómo es vuestra estructura de precios?</span>
-                <span class="en">How is your pricing structured?</span>
+                <span class="es">¿También desarrolláis software a medida?</span>
+                <span class="en">Do you also build custom software?</span>
                 <em class="faq-icon">+</em>
               </button>
               <div class="faq-answer">
-                <span class="es"
-                  >Por hitos. Dividimos el proyecto en hitos, cada uno con su
-                  entregable y su precio cerrado, y pagas a medida que se
-                  completan.</span
-                >
-                <span class="en"
-                  >By milestones. We split the project into milestones, each
-                  with its own deliverable and fixed price, and you pay as they
-                  are completed.</span
-                >
+                <span class="es">Sí. Desarrollamos plataformas SaaS, herramientas internas e integraciones.</span>
+                <span class="en">Yes. We build SaaS platforms, internal tools and integrations.</span>
               </div>
             </div>
           </div>
@@ -2651,8 +2407,8 @@
                   name="message"
                   class="form-input"
                   rows="3"
-                  data-ph-es="En una frase: tu proyecto o idea"
-                  data-ph-en="In one sentence: your project or idea"
+                  data-ph-es="¿Qué tarea os quita más tiempo? (opcional)"
+                  data-ph-en="Which task takes up most of your time? (optional)"
                 ></textarea>
               </div>
               <p class="call-form-error" id="cf-error" hidden>
@@ -2756,18 +2512,12 @@
       <section class="final-cta">
         <div class="wrap final-cta-inner">
           <h2>
-            <span class="es">¿Listo para empezar?</span>
-            <span class="en">Ready to get started?</span>
+            <span class="es">¿Vemos dónde puede ayudar la IA en tu empresa?</span>
+            <span class="en">Shall we see where AI can help your business?</span>
           </h2>
           <p>
-            <span class="es"
-              >Agenda una llamada de 30 minutos y cuéntanos tu proyecto. Sin
-              compromisos, sin presión.</span
-            >
-            <span class="en"
-              >Book a 30-minute call and tell us about your project. No
-              commitments, no pressure.</span
-            >
+            <span class="es">Reserva una primera llamada sin compromiso y cuéntanos cómo trabajáis.</span>
+            <span class="en">Book a no-commitment first call and tell us how you work.</span>
           </p>
           <a
             href="#contact-form"
@@ -2816,8 +2566,28 @@
     </footer>
 
     <script>
+      var SEO = {
+        es: {
+          title: "Arkeon | IA para empresas y software a medida",
+          description:
+            "Te ayudamos a aplicar la IA en tu empresa: automatizamos presupuestos, pedidos y tareas repetitivas sobre los programas que ya usas.",
+        },
+        en: {
+          title: "Arkeon | AI for business and custom software",
+          description:
+            "We help you apply AI in your company: we automate quotes, orders and repetitive tasks on top of the tools you already use.",
+        },
+      };
+
       function setLang(lang) {
         document.documentElement.lang = lang;
+        var seo = SEO[lang];
+        document.title = seo.title;
+        document.querySelector('meta[name="description"]').content =
+          seo.description;
+        document.querySelector('meta[property="og:title"]').content = seo.title;
+        document.querySelector('meta[property="og:description"]').content =
+          seo.description;
         document.querySelectorAll(".lang-sw button").forEach(function (b) {
           b.classList.remove("active");
         });
@@ -3243,6 +3013,7 @@
           body_en:
             "<p>Visual VR needed to charge subscriptions to their clients (hospitality businesses) without manually managing every payment, SEPA debit cancellation, or invoice. We implemented full Stripe Connect: recurring subscriptions, SEPA direct debit, self-service Customer Portal, and contract signing integrated into the payment flow.</p><div class='pm-impact'><strong>Impact:</strong> Frank went from manually chasing payments to a fully automated system — clients sign up, pay, and can change their subscription without Frank having to intervene in any payment.</div>",
           stack: ["Stripe Connect", "SEPA", "Suscripciones", "Customer Portal"],
+          stack_en: ["Stripe Connect", "SEPA", "Subscriptions", "Customer Portal"],
         },
         endless: {
           logo: '<img src="assets/portfolio/endlessracing-logo.png" alt="Endless Racing" />',
@@ -3267,6 +3038,7 @@
           body_en:
             "<p>Automated pipeline that processes video with AI: YouTube → OpusClip → GetLate, generating and publishing clips automatically without manual editing.</p><div class='pm-impact'><strong>Impact:</strong> eliminates the manual work of clipping and scheduling clip publication — what used to be a manual editorial process now runs on its own.</div>",
           stack: ["React", "Django", "Automatización con IA"],
+          stack_en: ["React", "Django", "AI automation"],
         },
       };
 
@@ -3278,7 +3050,10 @@
         document.getElementById("pm-body").innerHTML =
           lang === "es" ? d.body_es : d.body_en;
         var stackEl = document.getElementById("pm-stack");
-        stackEl.innerHTML = d.stack
+        document
+          .querySelector(".pm-close")
+          .setAttribute("aria-label", lang === "es" ? "Cerrar" : "Close");
+        stackEl.innerHTML = ((lang === "en" && d.stack_en) || d.stack)
           .map(function (s) {
             return '<span class="stack-pill">' + s + "</span>";
           })
