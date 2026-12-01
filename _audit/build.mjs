@@ -185,6 +185,7 @@ ${items.map((i) => `                <li>${i}</li>`).join("\n")}
     <link rel="stylesheet" href="/assets/contact-form.css" />
     <link rel="stylesheet" href="/assets/site.css" />
     <link rel="stylesheet" href="/assets/audit.css" />
+    <link rel="stylesheet" href="/assets/motion.css" />
     ${UMAMI}
   </head>
   <body>
@@ -321,6 +322,7 @@ ${c.faq.map(([q, a]) => `            <div class="faq-item">
     <script>
       ${CONSENT}
     </script>
+    <script src="/assets/motion.js"></script>
   </body>
 </html>
 `;
