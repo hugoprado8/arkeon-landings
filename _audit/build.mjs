@@ -73,7 +73,7 @@ function content(lang) {
       ["Sin compromiso", "la auditoría no te obliga a contratar nada después. El plan es tuyo."],
       ["Confidencialidad", "lo que nos cuentes y los datos que compartas solo se usan para preparar tu plan."],
     ],
-    faqH: "¿Tienes dudas?<br />Las resolvemos.",
+    faqH: "Preguntas frecuentes",
     faq: [
       ["¿Qué tengo que preparar?", "Nada especial. Solo tener claro qué tareas os quitan más tiempo. Si quieres, puedes enseñarnos los programas que usáis durante la llamada."],
       ["¿Tengo que contratar algo después?", `No. Si decides hacer el proyecto con nosotros, los ${price} se descuentan.`],
@@ -128,7 +128,7 @@ function content(lang) {
       ["No strings attached", "the audit doesn't commit you to anything afterwards. The plan is yours."],
       ["Confidentiality", "what you tell us and the data you share are only used to prepare your plan."],
     ],
-    faqH: "Have questions?<br />We've got answers.",
+    faqH: "Frequently asked questions",
     faq: [
       ["What do I need to prepare?", "Nothing special. Just be clear about which tasks take up most of your time. If you like, you can show us the tools you use during the call."],
       ["Do I have to hire you afterwards?", `No. If you decide to do the project with us, the ${price} is deducted.`],
@@ -151,7 +151,7 @@ function content(lang) {
 function page(lang) {
   const c = content(lang);
   const url = SITE + URLS[lang];
-  const cta = `<a href="${cfg.STRIPE_URL}" class="btn-primary" target="_blank" rel="noopener">${c.cta} →</a>`;
+  const cta = `<a href="${cfg.STRIPE_URL}" class="btn-primary" target="_blank" rel="noopener">${c.cta}</a>`;
   const price = `<div class="audit-price">
               <s class="audit-price-original"><span class="sr-only">${c.originalLabel} </span>${money(cfg.AUDIT_ORIGINAL_PRICE, lang)}</s>
               <span class="audit-price-value">${c.price}</span>
@@ -261,7 +261,6 @@ ${c.trust.map(([t, d]) => `            <p class="service-card"><span><strong>${t
 
       <section class="section" id="faq">
         <div class="wrap">
-          <p class="section-label">FAQ</p>
           <h2 class="section-headline">${c.faqH}</h2>
           <div class="faq-list">
 ${c.faq.map(([q, a]) => `            <div class="faq-item">

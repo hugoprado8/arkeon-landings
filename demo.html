@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arkeon — Demo interactiva</title>
+<title>Arkeon | Demo interactiva</title>
 <style>
   :root{
     --bg:#0B0F17; --card:#161329; --violet:#8B5CF6; --indigo:#5B6EF5; --cyan:#2DD4BF;
@@ -87,7 +87,7 @@
   </div>
 
   <div class="control">
-    <div class="control-label">PANEL DE CONTROL — no se comparte en pantalla</div>
+    <div class="control-label">PANEL DE CONTROL (no se comparte en pantalla)</div>
     <div class="control-row">
       <div class="field">
         <label for="empresa">Nombre de la empresa del lead</label>
@@ -96,9 +96,9 @@
       <div class="field">
         <label for="modo">Demo</label>
         <select id="modo">
-          <option value="bi">Business Intelligence — tú eres el dueño</option>
-          <option value="asesor">Agente asesor de producto — tú eres el cliente</option>
-          <option value="leads">Agente de cualificación + CRM — tú eres el cliente</option>
+          <option value="bi">Business Intelligence (tú eres el due)ño</option>
+          <option value="asesor">Agente asesor de producto (tú eres el cliente)</option>
+          <option value="leads">Agente de cualificación + CRM (tú eres el cliente)</option>
         </select>
       </div>
     </div>
@@ -109,7 +109,7 @@
   <div class="phone">
     <div class="chat-header">
       <div class="avatar" id="avatarLetter">A</div>
-      <div><div class="name" id="headerName">tu negocio</div><div class="status">en línea · Asistente IA</div></div>
+      <div><div class="name" id="headerName">tu negocio</div><div class="status">Asistente IA</div></div>
     </div>
     <div class="chat-body" id="chatBody"></div>
     <div class="chat-input">
@@ -119,7 +119,7 @@
   </div>
 
   <div class="chips" id="chips"></div>
-  <button class="reset" onclick="resetChat()">↻ Reiniciar conversación</button>
+  <button class="reset" onclick="resetChat()">Reiniciar conversación</button>
 </div>
 
 <script>
@@ -150,7 +150,7 @@ const SCRIPTS = {
 
   /* ── 1. Business Intelligence ───────────────────────────────── */
   bi: {
-    role: "🎭 Tú eres: el dueño de {{empresa}}. Pregúntale a tu asistente cómo va el negocio.",
+    role: "Tú eres: el dueño de {{empresa}}. Pregúntale a tu asistente cómo va el negocio.",
     greeting: "¡Hola! Soy tu asistente de datos de {{empresa}}. Pregúntame lo que quieras sobre cómo va el negocio 📊",
     chips: ["¿Cómo va el mes?", "¿Algún cliente en riesgo?", "¿Y los gastos?", "¿Qué es lo más rentable?"],
     reply(text) {
@@ -163,7 +163,7 @@ const SCRIPTS = {
         return "Margen operativo del 34% este mes. Tu servicio de mayor volumen es también el más rentable: 48% de margen. Ahí es donde más te compensa empujar.";
 
       if (has(t, 'client', 'riesgo', 'inactiv', 'perd', 'fug', 'churn'))
-        return "Tienes 3 clientes sin actividad en más de 30 días — son el 15% de tu facturación recurrente:\n\n• Cliente A — 340€/mes, 34 días\n• Cliente B — 210€/mes, 31 días\n• Cliente C — 180€/mes, 45 días\n\nYo empezaría por el A y el C. ¿Te preparo un mensaje para cada uno?";
+        return "Tienes 3 clientes sin actividad en más de 30 días. Son el 15% de tu facturación recurrente:\n\n• Cliente A: 340€/mes, 34 días\n• Cliente B: 210€/mes, 31 días\n• Cliente C: 180€/mes, 45 días\n\nYo empezaría por el A y el C. ¿Te preparo un mensaje para cada uno?";
 
       if (has(t, 'gast', 'coste', 'proveed', 'compra'))
         return "Ojo aquí ⚠️ El gasto en proveedores ha subido un 12% este trimestre. Es lo único que va en dirección contraria al resto del negocio.";
@@ -183,14 +183,14 @@ const SCRIPTS = {
 
   /* ── 2. Agente asesor de producto ───────────────────────────── */
   asesor: {
-    role: "🎭 Tú eres: un cliente interesado. Escríbele como si quisieras comprar.",
+    role: "Tú eres: un cliente interesado. Escríbele como si quisieras comprar.",
     greeting: "¡Hola! Bienvenido a {{empresa}} 🚲 ¿En qué puedo ayudarte hoy?",
     chips: ["Busco una bici", "Para ir al trabajo", "Unos 800€", "Soy principiante"],
     reply(text, step) {
       const t = text.toLowerCase();
 
       if (step === 0)
-        return "¡Genial! Para acertar con la recomendación: ¿para qué la vas a usar principalmente — ciudad, montaña o carretera?";
+        return "¡Genial! Para acertar con la recomendación: ¿para qué la vas a usar principalmente, ciudad, montaña o carretera?";
 
       if (step === 1)
         return "Perfecto 👌 ¿Y en qué presupuesto te mueves más o menos?";
@@ -201,7 +201,7 @@ const SCRIPTS = {
       /* Recomendación final, ajustada al uso que indicó el cliente */
       const uso = (answers[1] || '').toLowerCase();
       if (has(uso, 'montañ', 'montan', 'mtb', 'campo', 'monte'))
-        return "Te iría muy bien una MTB de doble suspensión, sobre unos 890€. Cuadro de aluminio, 29\", y frenos hidráulicos — que en bajada es lo que de verdad marca la diferencia.\n\n¿Te la reservo para que vengas a probarla?";
+        return "Te iría muy bien una MTB de doble suspensión, sobre unos 890€. Cuadro de aluminio, 29\", y frenos hidráulicos, que en bajada es lo que de verdad marca la diferencia.\n\n¿Te la reservo para que vengas a probarla?";
       if (has(uso, 'carreter', 'ruta', 'road', 'asfalto'))
         return "Para carretera te recomiendo una de cuadro de aluminio con horquilla de carbono, unos 950€. Grupo Shimano 105, que es el punto donde la relación calidad-precio se dispara.\n\n¿Te la reservo para probarla?";
       return "Con eso, la que mejor te encaja es una híbrida urbana de unos 750€: postura cómoda, cubiertas anchas para el bordillo y soporte para alforjas si algún día llevas peso.\n\n¿Te la reservo para que vengas a probarla?";
@@ -210,7 +210,7 @@ const SCRIPTS = {
 
   /* ── 3. Cualificación de leads + CRM ────────────────────────── */
   leads: {
-    role: "🎭 Tú eres: un lead interesado. Escríbele como si quisieras contratar el servicio.",
+    role: "Tú eres: un lead interesado. Escríbele como si quisieras contratar el servicio.",
     greeting: "¡Hola! Soy el asistente de {{empresa}}. Cuéntame un poco qué necesitas y te ayudo 🙂",
     chips: ["Quiero automatizar el WhatsApp", "Presupuesto de 2.000€", "Para este mes"],
     reply(text, step) {
@@ -251,7 +251,7 @@ function addCrmCard(){
   c.className = 'crm-card';
   const title = document.createElement('div');
   title.className = 'title';
-  title.textContent = '✅ AÑADIDO AL CRM';
+  title.textContent = 'AÑADIDO AL CRM';
   c.appendChild(title);
   for (const [k, v] of Object.entries(fields)) {
     const row = document.createElement('div');

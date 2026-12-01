@@ -306,15 +306,6 @@ body {
 footer {
   background: var(--surface-2);
 }
-.section-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--brand-light);
-  margin-bottom: 1.5rem;
-}
 .section-headline {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 800;
@@ -607,11 +598,6 @@ h1 em {
 }
 .service-card:hover {
   border-color: var(--brand-border-hover);
-}
-.service-icon {
-  font-size: 2rem;
-  line-height: 1;
-  margin-bottom: 0.25rem;
 }
 .service-title {
   font-size: 1.2rem;
@@ -979,9 +965,8 @@ h1 em {
 .testimonial-quote-box {
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--brand);
   padding: 2.5rem;
-  border-radius: 0 16px 16px 0;
+  border-radius: 16px;
 }
 .testimonial-quote-box p {
   font-size: 1.1rem;
